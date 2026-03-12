@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+  />
+  <meta name="theme-color" content="#e8e2d8" />
+  <meta
+    name="description"
+    content="Insight Ledger — Distilled understanding, preserved."
+  />
+  <title>Insight Ledger</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Personal Intelligence Tool</p>
+        <h1>Insight Ledger</h1>
+        <p class="subtitle">Distilled understanding, preserved.</p>
+      </div>
+      <div class="header-stats">
+        <div class="stat-card">
+          <span class="stat-label">Insight Count</span>
+          <span id="insightCount" class="stat-value">0</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section id="homeView" class="view active">
+        <div class="hero-card">
+          <h2>Capture refined insight</h2>
+          <p>
+            Store high-value observations from journaling, voice memos,
+            synthesis, regulation work, and lived experience.
+          </p>
+
+          <div class="home-actions">
+            <button class="btn btn-primary" data-nav="addView">Add Insight</button>
+            <button class="btn btn-secondary" data-nav="viewView">View Insights</button>
+            <button class="btn btn-secondary" data-nav="searchView">Search Insights</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Recent Insights</h3>
+          </div>
+          <div id="recentInsights" class="cards-list empty-state-inline">
+            <p>No insights yet.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="addView" class="view">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 id="formHeading">Add Insight</h2>
+              <p class="panel-subtitle">Capture a distilled observation worth preserving.</p>
+            </div>
+          </div>
+
+          <form id="insightForm" class="insight-form">
+            <input type="hidden" id="entryId" />
+
+            <div class="form-grid">
+              <label class="field">
+                <span>Insight Number</span>
+                <input id="insightNumber" type="text" readonly />
+              </label>
+
+              <label class="field">
+                <span>Date</span>
+                <input id="insightDate" type="date" required />
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Title</span>
+              <input
+                id="insightTitle"
+                type="text"
+                maxlength="120"
+                placeholder="Short, clear title"
+                required
+              />
+            </label>
+
+            <div class="form-grid">
+              <label class="field">
+                <span>Category</span>
+                <select id="insightCategory" required>
+                  <option value="">Select category</option>
+                  <option value="Physiology">Physiology</option>
+                  <option value="Cognition">Cognition</option>
+                  <option value="Relationships">Relationships</option>
+                  <option value="Environment">Environment</option>
+                  <option value="Strategy">Strategy</option>
+                  <option value="Finance">Finance</option>
+                  <option value="Systems">Systems</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Source</span>
+                <input
+                  id="insightSource"
+                  type="text"
+                  maxlength="80"
+                  placeholder="Journal, Voice Memo, AI Reflection..."
+                  required
+                />
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Insight</span>
+              <textarea
+                id="insightBody"
+                rows="8"
+                placeholder="Write the refined insight here..."
+                required
+              ></textarea>
+            </label>
+
+            <label class="field">
+              <span>Tags</span>
+              <input
+                id="insightTags"
+                type="text"
+                maxlength="180"
+                placeholder="Optional tags, comma separated"
+              />
+            </label>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="saveBtn">Save Insight</button>
+              <button type="button" class="btn btn-ghost" id="cancelEditBtn" hidden>Cancel Edit</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section id="viewView" class="view">
+        <div class="panel">
+          <div class="panel-header stack-mobile">
+            <div>
+              <h2>All Insights</h2>
+              <p class="panel-subtitle">Read your full ledger in a clean card layout.</p>
+            </div>
+
+            <div class="inline-controls">
+              <label class="compact-field">
+                <span>Sort</span>
+                <select id="sortSelect">
+                  <option value="newest">Newest First</option>
+                  <option value="oldest">Oldest First</option>
+                  <option value="number">Insight Number</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div id="insightsList" class="cards-list">
+            <div class="empty-state">
+              <p>No insights saved yet.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="searchView" class="view">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Search Insights</h2>
+              <p class="panel-subtitle">Find patterns across your stored understanding.</p>
+            </div>
+          </div>
+
+          <div class="search-controls">
+            <label class="field">
+              <span>Text Search</span>
+              <input
+                id="searchInput"
+                type="text"
+                placeholder="Search title, insight, source, tags..."
+              />
+            </label>
+
+            <div class="form-grid">
+              <label class="field">
+                <span>Category</span>
+                <select id="categoryFilter">
+                  <option value="">All Categories</option>
+                  <option value="Physiology">Physiology</option>
+                  <option value="Cognition">Cognition</option>
+                  <option value="Relationships">Relationships</option>
+                  <option value="Environment">Environment</option>
+                  <option value="Strategy">Strategy</option>
+                  <option value="Finance">Finance</option>
+                  <option value="Systems">Systems</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Source</span>
+                <select id="sourceFilter">
+                  <option value="">All Sources</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="form-grid">
+              <label class="compact-field">
+                <span>Sort</span>
+                <select id="searchSortSelect">
+                  <option value="newest">Newest First</option>
+                  <option value="oldest">Oldest First</option>
+                  <option value="number">Insight Number</option>
+                </select>
+              </label>
+
+              <div class="search-actions">
+                <button class="btn btn-ghost" id="clearSearchBtn" type="button">Clear</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="searchResultsMeta" class="results-meta">0 results</div>
+
+          <div id="searchResults" class="cards-list">
+            <div class="empty-state">
+              <p>No matching insights found.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="toolsView" class="view">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Import / Export</h2>
+              <p class="panel-subtitle">Preserve, move, or restore your ledger.</p>
+            </div>
+          </div>
+
+          <div class="tools-grid">
+            <button id="exportJsonBtn" class="btn btn-secondary">Export All as JSON</button>
+
+            <label class="btn btn-secondary file-label">
+              Import JSON
+              <input id="importJsonInput" type="file" accept="application/json" hidden />
+            </label>
+
+            <button id="clearAllBtn" class="btn btn-danger">Delete All Insights</button>
+          </div>
+
+          <div class="notice">
+            <p>
+              Importing valid JSON will merge entries into your current ledger and avoid duplicate IDs.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Primary">
+      <button class="nav-btn active" data-nav="homeView">Home</button>
+      <button class="nav-btn" data-nav="addView">Add</button>
+      <button class="nav-btn" data-nav="viewView">Ledger</button>
+      <button class="nav-btn" data-nav="searchView">Search</button>
+      <button class="nav-btn" data-nav="toolsView">Tools</button>
+    </nav>
+
+    <button id="quickAddBtn" class="quick-add-btn" aria-label="Quick Add Insight">＋</button>
+  </div>
+
+  <template id="insightCardTemplate">
+    <article class="insight-card">
+      <div class="card-topline">
+        <span class="insight-number"></span>
+        <span class="category-badge"></span>
+      </div>
+
+      <h3 class="insight-title"></h3>
+
+      <div class="meta-grid">
+        <div><span class="meta-label">Date</span><span class="insight-date"></span></div>
+        <div><span class="meta-label">Source</span><span class="insight-source"></span></div>
+      </div>
+
+      <div class="tags-wrap" hidden>
+        <span class="meta-label">Tags</span>
+        <p class="insight-tags"></p>
+      </div>
+
+      <p class="insight-body"></p>
+
+      <div class="card-actions">
+        <button class="btn btn-small btn-ghost edit-btn">Edit</button>
+        <button class="btn btn-small btn-danger delete-btn">Delete</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
